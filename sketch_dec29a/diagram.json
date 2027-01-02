@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Samandar",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -110,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled",
+      "top": -130,
+      "left": 220,
+      "attrs": { "address": "0x3C" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 180,
+      "left": 220,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht:VCC", "red", 0 ],
+    [ "esp:GND.1", "dht:GND", "black", 0 ],
+    [ "esp:GPIO4", "dht:SDA", "green", 0 ],
+
+    [ "esp:3V3", "oled:VCC", "red", 0 ],
+    [ "esp:GND.1", "oled:GND", "black", 0 ],
+    [ "esp:GPIO21", "oled:SDA", "blue", 0 ],
+    [ "esp:GPIO22", "oled:SCL", "yellow", 0 ],
+
+    [ "esp:3V3", "relay:VCC", "red", 0 ],
+    [ "esp:GND.1", "relay:GND", "black", 0 ],
+    [ "esp:GPIO27", "relay:IN", "orange", 0 ],
+
+    [ "esp:TX2", "esp:RX2", "purple", 0 ]
+  ]
+}
